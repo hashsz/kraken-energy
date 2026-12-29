@@ -7,7 +7,7 @@
     "build": "vite build",
     "previa": "vite build --mode previa",
     "preview": "vite preview",
-    "publicar": "vite build && npx --yes gh-pages --nojekyll -d dist -m \"Publica o site\""
+    "publicar": "vite build && gh-pages --nojekyll -d dist"
   },
   "keywords": [],
   "author": "",
@@ -16,6 +16,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "playwright-core": "^1.66.1",
     "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4"
