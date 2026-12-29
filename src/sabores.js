@@ -9,3 +9,6 @@ export const SABORES = [
 // Cole aqui o endereço da loja, do WhatsApp ou da página de compra.
 // Enquanto estiver vazio, o botão "Comprar" não aparece no site.
 export const LINK_COMPRAR = '';
+
+// Endereço público do site. O WhatsApp e as redes só mostram a imagem do link se ela tiver o endereço completo.
+export const ENDERECO = 'https://hashsz.github.io/kraken-energy/';

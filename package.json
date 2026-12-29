@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "previa": "vite build --mode previa",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "publicar": "vite build && npx --yes gh-pages --nojekyll -d dist -m \"Publica o site\""
   },
   "keywords": [],
   "author": "",

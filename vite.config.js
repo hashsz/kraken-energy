@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { readFileSync, existsSync } from 'node:fs';
-import { SABORES, LINK_COMPRAR } from './src/sabores.js';
+import { SABORES, LINK_COMPRAR, ENDERECO } from './src/sabores.js';
 
 const img = (s, extra = '') => `<img src="./latas/${s.id}.webp" alt="" width="432" height="1100" loading="lazy" decoding="async"${extra} />`;
 
@@ -11,6 +11,7 @@ const sabores = {
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => html
+      .replaceAll('%ENDERECO%', ENDERECO)
       .replace('<!--seletor-->', SABORES.map((s, i) => `<button type="button" data-sabor="${s.id}" aria-pressed="${!i}"><span>${s.nome}</span></button>`).join(''))
       .replace('<!--cartoes-->', SABORES.map((s, i) => `
         <button type="button" class="cartao" data-sabor="${s.id}" aria-pressed="${!i}" style="--c:${s.claro};--f:${s.fundo}">

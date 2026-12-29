@@ -7,11 +7,13 @@ npm install
 npm run dev       # desenvolvimento
 npm run build     # gera dist/, pronta para publicar em qualquer hospedagem estática
 npm run previa    # gera previa/index.html, um arquivo único que abre com dois cliques
+npm run publicar  # gera dist/ e envia para o branch gh-pages, que alimenta o GitHub Pages
 ```
 
 ## Onde mexer
 
 - `src/sabores.js`: nomes, cores e frases de cada sabor, e `LINK_COMPRAR`. Com o link vazio, o botão "Comprar" não aparece.
+- `ENDERECO`, no mesmo arquivo: endereço público, usado na imagem do link (`public/og.jpg`). Se mudar de domínio, troque também o link de `public/404.html`.
 - `src/tentaculo.js`: forma e material do tentáculo 3D.
 - `public/latas/`: recortes das latas. `-macro` é a versão grande da seção "A lata".
 
