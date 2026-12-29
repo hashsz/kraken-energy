@@ -1,0 +1,161 @@
+@font-face { font-family: 'Sofia Sans Extra Condensed Variable'; font-weight: 1 1000; font-display: swap; src: url('./fontes/titulo.woff2') format('woff2'); }
+@font-face { font-family: 'Sofia Sans Variable'; font-weight: 1 1000; font-display: swap; src: url('./fontes/texto.woff2') format('woff2'); }
+
+:root {
+  --claro: #f2b41c; --fundo: #1d1408;
+  --tinta: #140f0c;
+  --titulo: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --texto: 'Sofia Sans Variable', system-ui, sans-serif;
+  --margem: clamp(20px, 3.2vw, 56px);
+  --saida: cubic-bezier(0.23, 1, 0.32, 1);
+  --placa: polygon(0 16%, 100% 0, 97.5% 88%, 2.5% 100%);
+}
+[data-sabor='morango'] { --claro: #ff6b78; --fundo: #3d0712; }
+[data-sabor='limao'] { --claro: #c6f135; --fundo: #0f2a0c; }
+[data-sabor='uva'] { --claro: #b79cff; --fundo: #1f0b45; }
+.cartao[data-sabor], .seletor [data-sabor] { --claro: inherit; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: var(--claro); color: var(--tinta); -webkit-text-size-adjust: 100%; scrollbar-color: var(--tinta) var(--claro); }
+body { position: relative; font: 400 1.125rem/1.5 var(--texto); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+::selection { background: var(--tinta); color: var(--claro); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, .cartao-nome, .marca, .seletor, .fila, .agarra, .rodape-marca { font-family: var(--titulo); font-weight: 900; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.015em; }
+h2 { font-size: clamp(3.5rem, 8.4vw, 8.5rem); text-wrap: balance; }
+
+.pular { position: fixed; z-index: 20; left: 12px; top: 12px; padding: 10px 16px; background: var(--tinta); color: var(--claro); transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+.fundo, .fundo > div { position: fixed; inset: 0; background-color: #f2b41c; }
+.fundo { z-index: -1; }
+
+/* ---------- topo ---------- */
+.topo { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--margem); pointer-events: none; }
+.topo a { pointer-events: auto; }
+.topo nav { display: flex; gap: 28px; font-weight: 650; }
+.topo nav a { text-decoration: none; padding: 10px 0; }
+.marca { position: relative; font-size: 1.75rem; padding: 11px 16px 10px; color: var(--claro); text-decoration: none; transform: rotate(-4deg); isolation: isolate; }
+.marca::before, .botao::before, .seletor button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tinta); clip-path: var(--placa); }
+
+/* ---------- botões ---------- */
+.botao { position: relative; isolation: isolate; display: inline-block; padding: 17px 30px 16px; color: var(--claro); font-weight: 700; text-decoration: none; transition: transform 160ms var(--saida); }
+.botao:active, .seletor button:active { transform: scale(0.97); }
+
+/* ---------- abertura ---------- */
+.abertura { height: 175svh; }
+.palco { position: sticky; top: 0; height: 100svh; overflow: clip; --alt: min(80svh, 860px); --larg: calc(var(--alt) * 0.3927); }
+h1 { position: absolute; inset: 0; font-size: min(calc((100vw - var(--larg) - var(--margem) * 2) / 5.4), 46svh); line-height: 0.78; }
+.t-esq, .t-dir { position: absolute; top: 45svh; transform: translateY(-50%); }
+.t-esq { right: calc(50% + var(--larg) * 0.6); }
+.t-dir { left: calc(50% + var(--larg) * 0.54); }
+.vaga-inicio { position: absolute; left: 50%; top: 52%; width: var(--larg); height: var(--alt); transform: translate(-50%, -50%); }
+.convite { position: absolute; left: var(--margem); bottom: clamp(24px, 5svh, 52px); width: min(21rem, 30vw); }
+.convite p { font-size: 1.3rem; line-height: 1.3; font-weight: 550; margin-bottom: 20px; text-wrap: balance; }
+.seletor { position: absolute; right: var(--margem); bottom: clamp(20px, 4.4svh, 46px); display: grid; justify-items: end; font-size: clamp(1.9rem, 2.9vw, 2.9rem); z-index: 5; }
+.seletor button { position: relative; isolation: isolate; padding: 0.2em 0.42em 0.17em; font-weight: inherit; text-transform: inherit; letter-spacing: inherit; line-height: 0.9; transition: transform 160ms var(--saida), color 120ms ease; }
+.seletor button::before { opacity: 0; transition: opacity 120ms ease; }
+.seletor button[aria-pressed='true'] { color: var(--claro); transform: rotate(-4deg); }
+.seletor button[aria-pressed='true']::before { opacity: 1; }
+
+/* ---------- lata que viaja e tentáculo ---------- */
+.viajante { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; }
+.viajante img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tentaculo { position: fixed; left: 0; top: 0; width: 100%; height: 100svh; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 300ms ease; }
+.tentaculo.pronto { opacity: 1; }
+
+/* ---------- sabores ---------- */
+.sabores { position: relative; background: var(--fundo); color: var(--claro); transition: background-color 500ms ease, color 500ms ease; padding-top: clamp(110px, 17svh, 180px); }
+.sabores h2 { padding: 0 var(--margem) clamp(48px, 9svh, 96px); }
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); }
+.cartao { container-type: inline-size; position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: clamp(560px, 92svh, 900px); padding: clamp(22px, 3.4svh, 36px) 0 22px; background: var(--c); color: var(--tinta); overflow: clip; }
+.cartao:focus-visible { outline-offset: -8px; }
+.cartao-nome { font-size: 27cqi; line-height: 0.8; }
+.vaga { align-self: end; height: clamp(360px, 65svh, 640px); aspect-ratio: 432 / 1100; margin: -2.5cqi 0 20px; }
+.vaga img { width: 100%; height: 100%; transition: transform 300ms var(--saida); }
+.js .cartao[aria-pressed='true'] .vaga img { visibility: hidden; }
+.cartao-pe { width: 100%; padding: 0 clamp(14px, 1.6vw, 26px); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 1.05rem; font-weight: 600; text-align: left; }
+.estado { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.cartao[aria-pressed='true'] .estado { text-decoration: none; }
+.cartao[aria-pressed='true'] .nao, .cartao[aria-pressed='false'] .sim { display: none; }
+
+/* ---------- lata de perto ---------- */
+.lata-perto { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 118svh; overflow: clip; }
+.perto-texto { align-self: center; padding: 120px 0 120px var(--margem); position: relative; z-index: 1; }
+.perto-texto p { max-width: 34ch; margin-top: 24px; font-size: 1.2rem; }
+.perto-texto .agarra { font-size: clamp(2rem, 3.1vw, 3.1rem); margin-top: 36px; max-width: none; letter-spacing: 0; line-height: 0.95; }
+.perto-foto { position: relative; }
+.perto-foto img { position: absolute; left: 6%; top: 50%; width: min(56vw, 960px); max-width: none; transform: translateY(-36%) rotate(7deg); }
+
+/* ---------- final ---------- */
+.final { position: relative; padding-top: clamp(80px, 14svh, 150px); text-align: center; overflow: clip; }
+.final h2 { padding: 0 var(--margem); }
+.fila { display: flex; justify-content: center; margin-top: clamp(40px, 7svh, 80px); height: min(68vw, 80svh); }
+.fila button { position: relative; width: min(25vw, 38svh); margin: 0 -0.4vw; font-weight: inherit; text-transform: inherit; }
+.fila img { width: 100%; transition: transform 260ms var(--saida); }
+.fila span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fila button:nth-child(2), .fila button:nth-child(3) { z-index: 1; margin-top: -2.5vw; }
+.fila button:focus-visible { outline-offset: -4px; }
+.comprar { position: absolute; left: 50%; bottom: 40px; margin-left: -70px; z-index: 2; }
+
+.rodape { position: relative; background: var(--tinta); color: #f4ece2; padding: 48px var(--margem) 40px; display: grid; grid-template-columns: auto minmax(0, 62ch) auto; gap: 24px clamp(24px, 6vw, 96px); align-items: end; font-size: 1rem; }
+.rodape-marca { font-size: 2.4rem; color: var(--claro); max-width: 5em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cartao[aria-pressed='false']:hover .vaga img { transform: translateY(-2.5%); }
+  .fila button:hover img { transform: translateY(-5%); }
+  .topo nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .botao:hover { transform: rotate(-2deg); }
+}
+
+/* ---------- celular e telas em pé ---------- */
+@media (max-width: 599px), (max-aspect-ratio: 1/1) {
+  .palco { --alt: min(58svh, 122vw); }
+  h1 { font-size: min(33.5vw, 21svh); line-height: 0.78; }
+  .t-esq, .t-dir { left: 50%; right: auto; transform: translateX(-50%); }
+  .t-esq { top: 78px; }
+  .t-dir { top: calc(78px + 0.8em); }
+  .vaga-inicio { top: auto; bottom: 134px; transform: translate(-50%, 0); }
+  .convite { left: 0; width: 100%; bottom: 74px; text-align: center; }
+  .convite p { display: none; }
+  .convite .botao { display: none; }
+  .seletor { right: 0; left: 0; bottom: 22px; display: flex; justify-content: center; gap: 2px; font-size: clamp(1.55rem, 7.4vw, 2.6rem); }
+  .seletor button { padding: 0.38em 0.36em 0.32em; }
+  .topo { padding-block: 12px; }
+  .topo nav { gap: 20px; }
+
+  .sabores h2 { font-size: min(14.5vw, 6rem); }
+  .cartoes { grid-template-columns: 1fr 1fr; }
+  .cartao { height: clamp(330px, 58svh, 620px); padding: 16px 0 12px; }
+  .vaga { height: clamp(200px, 39svh, 430px); margin-bottom: 12px; }
+  .cartao-pe { font-size: 0.95rem; padding: 0 12px; flex-wrap: wrap; gap: 0 10px; }
+
+  .lata-perto { grid-template-columns: 1fr; }
+  .perto-texto { padding: 88px var(--margem) 40px; }
+  .perto-foto { height: 118vw; }
+  .perto-foto img { left: 9%; top: 0; width: 96vw; transform: translateY(-9%) rotate(7deg); }
+
+  .fila { height: 62vw; }
+  .fila button { width: 31vw; margin-inline: -3.2vw; }
+  .rodape { grid-template-columns: 1fr; }
+}
+
+/* celular deitado */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .seletor { font-size: 1.6rem; }
+  .convite p { font-size: 1.05rem; margin-bottom: 12px; }
+  .botao { padding: 12px 22px; }
+  .sabores { padding-top: 64px; }
+  .cartao { height: 420px; }
+  .vaga { height: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .abertura { height: 100svh; }
+  .tentaculo { position: absolute; }
+  .js .cartao[aria-pressed='true'] .vaga img { visibility: visible; }
+  .cartao:hover .vaga img, .fila button:hover img, .botao:hover { transform: none !important; }
+}
