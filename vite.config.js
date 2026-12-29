@@ -31,7 +31,7 @@ const embutir = {
     const h = pacote['index.html']; if (!h) return;
     // cada imagem entra uma vez só; o resto aponta para ela
     const dados = {};
-    let s = String(h.source).replace(/<link rel="preload"[^>]*latas[^>]*>/, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(readFileSync('public/favicon.svg', 'utf8'))}">`);
+    let s = String(h.source).replace(/<link rel="preload"[^>]*>/g, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(readFileSync('public/favicon.svg', 'utf8'))}">`);
     s = s.replace(/src="\.\/latas\/([\w-]+)\.webp"/g, 'data-l="$1"');
     for (const { id } of SABORES) for (const n of [id, `${id}-macro`]) if (existsSync(`public/latas/${n}.webp`)) dados[n] = readFileSync(`public/latas/${n}.webp`).toString('base64');
     const boot = `<script>window.__LATAS=(function(d){var o={};for(var k in d){var b=atob(d[k]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);o[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}document.querySelectorAll('[data-l]').forEach(function(e){e.src=o[e.dataset.l]});return o})(${JSON.stringify(dados)})</script>`;
